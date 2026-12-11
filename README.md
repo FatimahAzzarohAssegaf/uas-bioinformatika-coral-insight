@@ -13,7 +13,7 @@ Proyek ini mengimplementasikan pendekatan bioinformatika melalui dua komponen an
 
 **Akses aplikasi:**
 
-[**Buka CORAL INSIGHT Dashboard**](https://fatimahassegaf.shinyapps.io/coral-insight/)
+[**CORAL INSIGHT Dashboard**]([https://fatimahassegaf.shinyapps.io/coral-insight/](https://fatimahassegaf.shinyapps.io/CORAL_INSIGHT_DEPLOY_REV/))
 
 ### Fitur Dashboard
 

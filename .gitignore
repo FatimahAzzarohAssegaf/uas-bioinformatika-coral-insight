@@ -1,0 +1,28 @@
+﻿# R temporary and session files
+.Rproj.user/
+.Rhistory
+.RData
+.RDataTmp
+.Ruserdata
+
+# R environment and credentials
+.Renviron
+.httr-oauth
+
+# Raw sequencing files
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sra
+*.bam
+*.sam
+*.cram
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+
+# Deployment metadata
+rsconnect/

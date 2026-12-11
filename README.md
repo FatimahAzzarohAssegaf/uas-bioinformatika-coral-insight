@@ -1,6 +1,6 @@
-CORAL INSIGHT
+\# CORAL INSIGHT
 
-Coral Bleaching \& Climate Stress Response
+\### Coral Bleaching \& Climate Stress Response
 
 
 
@@ -12,7 +12,35 @@ Proyek ini menggabungkan analisis ekspresi gen dan analisis diversitas mikrobiom
 
 
 
-Tujuan Proyek
+\## Dashboard
+
+
+
+\*\*CORAL INSIGHT Dashboard\*\* telah dikembangkan menggunakan R Shiny untuk menyajikan hasil analisis secara interaktif.
+
+
+
+🔗 \*\*\[Buka CORAL INSIGHT Dashboard](https://fatimahassegaf.shinyapps.io/coral-insight/)\*\*
+
+
+
+Fitur dashboard meliputi:
+
+\- Overview
+
+\- Gene Expression
+
+\- Microbiome Diversity
+
+\- Data Explorer
+
+\- Interpretation
+
+\- Export Results
+
+
+
+\## Tujuan Proyek
 
 
 
@@ -26,51 +54,51 @@ Tujuan Proyek
 
 
 
-Dataset
+\## Dataset
 
 
 
-Proyek menggunakan dua sumber data utama:
+Proyek menggunakan dua sumber data utama.
 
 
 
-1\. Gene Expression
+\### 1. Gene Expression
 
 
 
-\- Dataset: GSE256269
+\- \*\*Dataset:\*\* GSE256269
 
-\- Organisme: \*Platygyra daedalea\*
+\- \*\*Organisme:\*\* \*Platygyra daedalea\*
 
-\- Data: Matriks gene counts.
+\- \*\*Data:\*\* Matriks gene counts.
 
-\- Analisis: Differential gene expression menggunakan DESeq2.
-
-
-
-2\. Microbiome Diversity
+\- \*\*Analisis:\*\* Differential gene expression menggunakan DESeq2.
 
 
 
-\- Dataset: GSE124256
-
-\- Organisme: \*Acropora palmata\*
-
-\- Data pendukung: Tabel genus dan order serta metadata sampel.
-
-\- Analisis: Eksplorasi diversitas mikrobioma.
+\### 2. Microbiome Diversity
 
 
 
-Catatan: Kedua dataset berasal dari sumber penelitian yang berbeda. Hasil analisis ekspresi gen dan mikrobioma tidak merepresentasikan pengukuran berpasangan pada sampel karang yang sama.
+\- \*\*Dataset:\*\* GSE124256
+
+\- \*\*Organisme:\*\* \*Acropora palmata\*
+
+\- \*\*Data pendukung:\*\* Tabel genus dan order serta metadata sampel.
+
+\- \*\*Analisis:\*\* Eksplorasi diversitas mikrobioma.
 
 
 
-Tabel supplementary GSE124256 yang digunakan merupakan data yang telah melalui normalisasi persentil, bukan raw abundance counts. Interpretasi hasil diversitas perlu mempertimbangkan karakteristik data tersebut.
+> \*\*Catatan metodologis:\*\* Kedua dataset berasal dari sumber penelitian yang berbeda. Hasil analisis ekspresi gen dan mikrobioma tidak merepresentasikan pengukuran berpasangan pada sampel karang yang sama.
+
+>
+
+> Tabel supplementary GSE124256 yang digunakan merupakan data yang telah melalui normalisasi persentil, bukan raw abundance counts. Oleh karena itu, interpretasi hasil diversitas perlu mempertimbangkan karakteristik dan keterbatasan data tersebut.
 
 
 
-Tahapan Proyek
+\## Tahapan Proyek
 
 
 
@@ -88,71 +116,57 @@ Tahapan Proyek
 
 
 
-CORAL INSIGHT Dashboard
+\## Teknologi yang Digunakan
 
 
 
-Dashboard dikembangkan menggunakan R Shiny untuk menyajikan hasil analisis secara interaktif.
+\- \*\*Bahasa pemrograman:\*\* R
+
+\- \*\*Integrated Development Environment:\*\* RStudio
+
+\- \*\*Analisis bioinformatika:\*\* Bioconductor, DESeq2
+
+\- \*\*Visualisasi:\*\* ggplot2, pheatmap
+
+\- \*\*Dashboard interaktif:\*\* Shiny
+
+\- \*\*Penyajian tabel:\*\* DT
 
 
 
-Fitur dashboard meliputi:
+\## Struktur Repository
 
 
 
-\- Overview
+Repository ini berisi:
 
-\- Gene Expression
+\- Script preprocessing dan analisis.
 
-\- Microbiome Diversity
+\- Dataset dan metadata pendukung.
 
-\- Data Explorer
+\- Hasil analisis dalam format RDS dan CSV.
 
-\- Interpretation
+\- Grafik hasil analisis.
 
-\- Export Results
-
-
-
-Teknologi yang Digunakan
+\- Aplikasi dashboard CORAL INSIGHT.
 
 
 
-\- R
-
-\- RStudio
-
-\- Bioconductor
-
-\- DESeq2
-
-\- Shiny
-
-\- ggplot2
-
-\- pheatmap
-
-\- DT
+\## Menjalankan Dashboard Secara Lokal
 
 
 
-Struktur Repository
+Pastikan R dan seluruh paket yang dibutuhkan telah terpasang.
 
 
 
-Struktur folder dan file proyek akan didokumentasikan sesuai tahapan pengerjaan, meliputi script analisis, dataset pendukung, hasil analisis, serta aplikasi CORAL INSIGHT.
+1\. Clone repository ini.
 
+2\. Buka folder `CORAL\_INSIGHT\_DEPLOY` melalui RStudio.
 
+3\. Pastikan file `APP.R`, `deseq\_results.rds`, dan `diversity\_results.rds` tersedia dalam folder yang sama.
 
-Menjalankan Dashboard
-
-
-
-Pastikan R dan paket-paket yang dibutuhkan telah terpasang.
-
-
-
-Buka folder `CORAL\_INSIGHT\_DEPLOY` melalui RStudio, kemudian jalankan aplikasi dengan:
+4\. Jalankan perintah berikut:
 
 
 
@@ -164,17 +178,17 @@ shiny::runApp()
 
 
 
-Sumber Data
+\## Sumber Data
 
 
 
-\- GEO GSE256269: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE256269
+\- \[NCBI GEO – GSE256269](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE256269)
 
-\- GEO GSE124256: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124256
+\- \[NCBI GEO – GSE124256](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124256)
 
 
 
-Catatan
+\## Catatan
 
 
 

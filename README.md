@@ -180,3 +180,4 @@ Catatan
 
 Repository ini disusun sebagai dokumentasi proyek UAS Bioinformatika. Hasil analisis dan interpretasinya perlu dibaca dengan mempertimbangkan karakteristik, sumber, serta keterbatasan masing-masing dataset.
 
+deployapp = https://fatimahassegaf.shinyapps.io/coral-insight/ 

@@ -45,7 +45,7 @@ Dashboard menggunakan objek hasil analisis dalam format RDS sehingga proses eksp
 
 ## Dataset yang Digunakan
 
-Proyek CORAL INSIGHT menggunakan beberapa sumber data sekunder. Dataset ekspresi gen dan mikrobioma berasal dari penelitian yang berbeda sehingga dianalisis secara terpisah.
+Proyek CORAL INSIGHT menggunakan dua sumber data sekunder dari penelitian yang berbeda. Dataset ekspresi gen dan mikrobioma dianalisis secara terpisah karena berasal dari organisme dan rancangan penelitian yang berbeda.
 
 ### 1. Gene Expression – GSE256269
 
@@ -71,7 +71,7 @@ Metadata sampel dibentuk berdasarkan informasi pada nama kolom matriks, meliputi
 - Symbiont: kategori simbion berdasarkan nama sampel.
 - Colony: identitas koloni karang.
 
-Analisis selanjutnya dilakukan menggunakan DESeq2 dengan penyaringan gen berbasiskan jumlah ekspresi dan desain model yang mempertimbangkan colony, symbiont, dan temperature.
+Analisis selanjutnya dilakukan menggunakan DESeq2 dengan penyaringan gen berbasis jumlah ekspresi dan desain model yang mempertimbangkan colony, symbiont, dan temperature.
 
 **Sumber dataset:**
 
@@ -107,36 +107,28 @@ Metadata yang digunakan dalam analisis meliputi:
 
 Distribusi kondisi dalam dataset terdiri atas 48 sampel Control dan 44 sampel Heat Stress. Pengelompokan waktu terdiri atas 50 sampel pada 5h dan 42 sampel pada 20h.
 
-**Catatan sumber data:** file `ncomms14213-s2.xlsx` merupakan input langsung yang digunakan oleh script analisis diversitas dalam versi proyek ini. Dataset ini tidak boleh disamakan dengan GSE124256.
+File `ncomms14213-s2.xlsx` merupakan input langsung yang digunakan oleh script analisis diversitas dalam versi proyek ini.
 
-### 3. Data Pendukung – GSE124256
+**Sumber penelitian:**
 
-Repository juga menyimpan tabel supplementary dari GSE124256 sebagai data pendukung.
+Ziegler et al. (2017). *Bacterial community dynamics are linked to patterns of coral heat tolerance*. Nature Communications.
 
-| File | Isi |
-|---|---|
-| `GSE124256_Genus-table_norm.csv.gz` | Tabel komposisi mikrobioma pada tingkat genus yang telah dinormalisasi. |
-| `GSE124256_Order-table_norm.csv.gz` | Tabel komposisi mikrobioma pada tingkat order yang telah dinormalisasi. |
+[DOI: 10.1038/ncomms14213](https://doi.org/10.1038/ncomms14213)
 
-Kedua tabel memiliki 36 kolom sampel. Tabel genus memuat 48 entri taksonomi, sedangkan tabel order memuat 37 entri taksonomi.
+### 3. Keterangan Dataset yang Tidak Digunakan
 
-Nilai pada tabel tersebut berada pada rentang 0–100 dan merupakan data yang telah dinormalisasi, bukan matriks raw abundance counts.
+Beberapa dataset yang pernah dipertimbangkan pada tahap pengembangan awal, termasuk GSE124256 dan GSE151535, tidak digunakan sebagai input langsung dalam script analisis versi proyek ini.
 
-**Penting:** kedua file GSE124256 tersebut tidak digunakan secara langsung oleh `02_diversity_analysis.R`. Script tersebut menggunakan `ncomms14213-s2.xlsx` sebagai sumber matriks OTU. Oleh karena itu, GSE124256 diperlakukan sebagai data pendukung yang terpisah.
-
-**Sumber dataset:**
-
-[NCBI GEO – GSE124256](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124256)
+Analisis diversitas mikrobioma saat ini menggunakan file supplementary `ncomms14213-s2.xlsx` sebagai sumber matriks OTU. Oleh karena itu, GSE124256 dan GSE151535 tidak disertakan sebagai dataset aktif dalam repository.
 
 ### Catatan Konsistensi Dataset
 
-Terdapat dua komponen analisis mikrobiologi dan ekspresi gen yang berasal dari penelitian berbeda:
+Terdapat dua komponen analisis yang berasal dari penelitian berbeda:
 
 1. GSE256269 digunakan untuk analisis ekspresi gen pada *Platygyra daedalea*.
 2. `ncomms14213-s2.xlsx` digunakan untuk analisis diversitas mikrobioma pada *Acropora hyacinthus*.
-3. GSE124256 menyediakan tabel genus dan order yang telah dinormalisasi sebagai data pendukung.
 
-Ketiga sumber tersebut tidak boleh dianggap sebagai pengukuran berpasangan dari sampel karang yang sama.
+Kedua sumber tersebut tidak boleh dianggap sebagai pengukuran berpasangan dari sampel karang yang sama.
 
 Dengan demikian, hasil analisis ekspresi gen dan diversitas mikrobioma hanya dapat digunakan untuk memberikan perspektif eksploratif mengenai respons biologis karang terhadap kondisi lingkungan. Hasil keduanya tidak cukup untuk menyimpulkan hubungan sebab-akibat secara langsung.
 
@@ -148,7 +140,7 @@ Secara umum, proyek CORAL INSIGHT dikembangkan melalui beberapa tahapan berikut.
 
 1. **Data Acquisition**
 
-   Mengumpulkan dataset sekunder dari NCBI GEO dan supplementary data penelitian, meliputi matriks gene counts, tabel OTU mikrobioma 16S, serta metadata pendukung.
+   Mengumpulkan dataset sekunder dari NCBI GEO dan supplementary data penelitian, meliputi matriks gene counts dan tabel OTU mikrobioma 16S.
 
 2. **Data Preprocessing**
 
@@ -337,10 +329,6 @@ uas-bioinformatika-coral-insight/
 │   ├── deseq_results.rds
 │   └── diversity_results.rds
 │
-├── GSE124256/
-│   ├── GSE124256_Genus-table_norm.csv.gz
-│   └── GSE124256_Order-table_norm.csv.gz
-│
 ├── 01_preprocessing.R
 ├── 02_diversity_analysis.R
 │
@@ -374,7 +362,7 @@ Untuk menjalankan proyek ini secara lokal, diperlukan:
 
 - R.
 - RStudio.
-- Koneksi internet untuk instalasi package dan pengunduhan dataset jika diperlukan.
+- Koneksi internet untuk instalasi package.
 - File input dataset yang digunakan oleh masing-masing script.
 - Package R yang digunakan dalam tahapan analisis.
 
@@ -526,7 +514,7 @@ Beberapa hal perlu diperhatikan dalam penggunaan dan interpretasi hasil proyek i
 
 1. Dataset GSE256269 dan dataset mikrobioma `ncomms14213-s2.xlsx` berasal dari penelitian yang berbeda serta menggunakan organisme yang berbeda. Hasil keduanya tidak dapat diperlakukan sebagai pengukuran berpasangan.
 
-2. GSE124256 merupakan sumber data pendukung yang disimpan dalam bentuk tabel genus dan order yang telah dinormalisasi. Tabel tersebut bukan input langsung untuk script `02_diversity_analysis.R`.
+2. Dataset GSE124256 dan GSE151535 tidak digunakan sebagai input langsung dalam versi proyek ini. Analisis diversitas mikrobioma menggunakan workbook `ncomms14213-s2.xlsx` sebagai sumber matriks OTU.
 
 3. Analisis diversitas mikrobioma menggunakan workbook `ncomms14213-s2.xlsx` sebagai sumber matriks OTU. Kesesuaian metadata dan pengelompokan sampel perlu dipertimbangkan sebelum menarik kesimpulan biologis.
 
@@ -546,9 +534,9 @@ Beberapa hal perlu diperhatikan dalam penggunaan dan interpretasi hasil proyek i
 
 **Dataset:**
 
-- NCBI GEO – [GSE256269](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE256269)
-- NCBI GEO – [GSE124256](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124256)
-- Supplementary Data – `ncomms14213-s2.xlsx`
+- NCBI GEO – [GSE256269](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE256269).
+- Ziegler et al. (2017). *Bacterial community dynamics are linked to patterns of coral heat tolerance*. Nature Communications. [DOI: 10.1038/ncomms14213](https://doi.org/10.1038/ncomms14213).
+- Supplementary Data – `ncomms14213-s2.xlsx`, khususnya sheet `OTU count table`.
 
 **Dokumentasi package:**
 

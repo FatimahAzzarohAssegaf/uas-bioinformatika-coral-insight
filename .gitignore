@@ -4,6 +4,8 @@
 .RData
 .RDataTmp
 .Ruserdata
+**/.Rhistory
+**/.RData
 
 # R environment and credentials
 .Renviron
@@ -26,3 +28,8 @@
 
 # Deployment metadata
 rsconnect/
+**/rsconnect/
+
+# Operating system files
+.DS_Store
+Thumbs.db
